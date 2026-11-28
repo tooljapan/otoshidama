@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026▶2027 お年玉企画｜大人でも！主婦でも！自分だけの秘密のお年玉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brown: #4a2c2a;          /* 画像と同じ手書き風のこげ茶色 */
+      --pink-stripe-1: #fce4e4;  /* ピンク縦ストライプ1 */
+      --pink-stripe-2: #f9d5d5;  /* ピンク縦ストライプ2 */
+      --yellow-stripe-1: #fff6db;/* クリーム縦ストライプ1 */
+      --yellow-stripe-2: #ffecb8;/* クリーム縦ストライプ2 */
+      --pink-accent: #f28b9c;    /* うさぎのピンク */
+      --yellow-accent: #ffd166;  /* ガーランドの黄色 */
+      --blue-accent: #7ec4cf;    /* ガーランドの水色 */
+      --orange-accent: #f4a261;  /* ガーランドのオレンジ */
+      --bg-card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background-color: #f5ebe8;
+      color: var(--brown);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* スマホアプリ風レイアウト枠（ピンク縦ストライプ背景） */
+    .app-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--pink-stripe-1),
+        var(--pink-stripe-1) 14px,
+        var(--pink-stripe-2) 14px,
+        var(--pink-stripe-2) 28px
+      );
+      min-height: 100vh;
+      box-shadow: 0 0 25px rgba(74, 44, 42, 0.12);
+      position: relative;
+      padding-bottom: 85px;
+    }
+
+    /* アプリ風ステータスヘッダー */
+    .status-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--brown);
+      color: #fff;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      border-bottom: 3px solid var(--yellow-accent);
+    }
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+    }
+
+    .lv-badge {
+      background-color: var(--pink-accent);
+      color: var(--brown);
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-size: 11px;
+      border: 2px solid #fff;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .metric-box span {
+      color: var(--yellow-accent);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* スライド画像共通ラッパー */
+    .slide-img-wrap {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid var(--brown);
+      box-shadow: 0 5px 0 var(--brown);
+      background-color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .slide-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 手書きイラスト風の白カード共通クラス */
+    .comic-card {
+      background: var(--bg-card);
+      border: 3px solid var(--brown);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 5px 0 var(--brown);
+    }
+
+    /* ファーストビュー */
+    .fv-section {
+      padding: 16px 16px 26px;
+      text-align: center;
+    }
+
+    .fv-lead {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .preview-header {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed #e6cccc;
+      padding-bottom: 6px;
+    }
+
+    .preview-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff9f9;
+      padding: 9px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      border: 2px solid var(--brown);
+    }
+
+    .preview-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .reward-pill {
+      background: var(--yellow-accent);
+      color: var(--brown);
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 2px solid var(--brown);
+    }
+
+    /* 価格＆CTAボタン */
+    .price-badge-box {
+      background: #fff;
+      color: var(--brown);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 18px 0 14px;
+      border: 3px solid var(--brown);
+      box-shadow: 0 4px 0 var(--brown);
+      text-align: center;
+    }
+
+    .price-label {
+      display: inline-block;
+      background: var(--pink-accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 12px;
+      border-radius: 12px;
+      margin-bottom: 4px;
+    }
+
+    .price-main {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .price-main small {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-action {
+      display: block;
+      width: 100%;
+      background: linear-gradient(180deg, #ffe082 0%, #ffd166 100%);
+      color: var(--brown);
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 15px 18px;
+      border-radius: 50px;
+      border: 3px solid var(--brown);
+      box-shadow: 0 5px 0 var(--brown);
+      transition: transform 0.1s, box-shadow 0.1s;
+      text-align: center;
+    }
+
+    .btn-action:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--brown);
+    }
+
+    .btn-subtext {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #7a4b47;
+    }
+
+    /* セクション共通＆クリームストライプ背景切り替え */
+    .section {
+      padding: 26px 16px;
+    }
+
+    .section-yellow-bg {
+      background: repeating-linear-gradient(
+        90deg,
+        var(--yellow-stripe-1),
+        var(--yellow-stripe-1) 14px,
+        var(--yellow-stripe-2) 14px,
+        var(--yellow-stripe-2) 28px
+      );
+      border-top: 3px solid var(--brown);
+      border-bottom: 3px solid var(--brown);
+    }
+
+    .section-title-box {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .section-sub-tag {
+      display: inline-block;
+      background: var(--blue-accent);
+      color: var(--brown);
+      border: 2px solid var(--brown);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 14px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--brown);
+      line-height: 1.45;
+      background: #fff;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--brown);
+    }
+
+    /* 共感リスト */
+    .trouble-list {
+      list-style: none;
+    }
+
+    .trouble-list li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .trouble-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .trouble-list li::before {
+      content: "🐾";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .solution-banner {
+      margin-top: 16px;
+      background: #fff3d6;
+      border: 2px dashed var(--brown);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    /* ランキング詳細カード */
+    .rank-card {
+      background: #fff;
+      border: 3px solid var(--brown);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 0 var(--brown);
+    }
+
+    .rank-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      border-bottom: 2px dashed #e6cccc;
+      padding-bottom: 6px;
+    }
+
+    .rank-badge {
+      background: var(--yellow-accent);
+      color: var(--brown);
+      border: 2px solid var(--brown);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 12px;
+    }
+
+    .rank-badge.rank-2 {
+      background: var(--pink-accent);
+      color: #fff;
+    }
+
+    .rank-badge.rank-3 {
+      background: var(--blue-accent);
+    }
+
+    .rank-amount {
+      font-size: 15px;
+      font-weight: 800;
+      color: #d93858;
+    }
+
+    .rank-desc {
+      font-size: 13px;
+    }
+
+    /* 参加手順ステップカード */
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff9ee;
+      border: 2px solid var(--brown);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .flow-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .flow-num {
+      background: var(--orange-accent);
+      color: var(--brown);
+      border: 2px solid var(--brown);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* 体験ギミック */
+    .demo-box {
+      background: #fff;
+      border: 3px solid var(--brown);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-top: 18px;
+      box-shadow: 0 5px 0 var(--brown);
+    }
+
+    .progress-bar-bg {
+      background: #f2dede;
+      border: 2px solid var(--brown);
+      border-radius: 20px;
+      height: 16px;
+      width: 100%;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      background: var(--pink-accent);
+      height: 100%;
+      width: 10%;
+      transition: width 0.3s ease;
+    }
+
+    .demo-btn {
+      background: var(--blue-accent);
+      color: var(--brown);
+      border: 2px solid var(--brown);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 10px 22px;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 4px;
+      box-shadow: 0 3px 0 var(--brown);
+    }
+
+    .demo-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--brown);
+    }
+
+    /* よくある質問 */
+    .faq-item {
+      background: #fff;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      border: 3px solid var(--brown);
+      box-shadow: 0 3px 0 var(--brown);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brown);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      padding: 0 16px 14px;
+      font-size: 13px;
+      display: none;
+      border-top: 2px dashed #e6cccc;
+      padding-top: 10px;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* 下部固定アプリ風ナビゲーション */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-top: 3px solid var(--brown);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 6px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      text-decoration: none;
+      color: var(--brown);
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    .nav-cta {
+      background: var(--yellow-accent);
+      color: var(--brown) !important;
+      padding: 6px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--brown);
+      box-shadow: 0 2px 0 var(--brown);
+    }
+
+    .footer-copy {
+      text-align: center;
+      font-size: 11px;
+      color: var(--brown);
+      padding: 16px 16px 24px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- アプリ風ステータスバー -->
+  <header class="status-header">
+    <div class="player-info">
+      <span class="lv-badge">2026▶2027</span>
+      <span>秘密のお年玉企画</span>
+    </div>
+    <div class="status-metrics">
+      <div class="metric-box">お年玉GET目安: <span id="otoshidama-amount">0</span> 円</div>
+    </div>
+  </header>
+
+  <!-- 1. ファーストビュー（ヘッダー画像：img-header.png） -->
+  <section class="fv-section" id="home">
+    <div class="slide-img-wrap">
+      <img src="img-header.png" alt="2026▶2027 お年玉企画 大人でも！主婦でも！自分だけの秘密のお年玉が欲しい！タスクをこなして1万円〜10万円をGET">
+    </div>
+
+    <div class="comic-card">
+      <p class="fv-lead">
+        家事や育児のスキマ時間15分でOK！<br>
+        ゲーム感覚で宿題タスクをこなしていくだけで、<br>
+        家族に内緒の「自分だけのお年玉」が作れます♪
+      </p>
+
+      <div class="preview-header">
+        <span>🧧 宿題タスクの一部をご紹介</span>
+        <span>目標：1万円〜10万円</span>
+      </div>
+      <div class="preview-item">
+        <span>3位：ASP案件タスク</span>
+        <span class="reward-pill">3万円/月 目安</span>
+      </div>
+      <div class="preview-item">
+        <span>2位：限定モニター案件</span>
+        <span class="reward-pill">4.5万円/月 目安</span>
+      </div>
+      <div class="preview-item">
+        <span>1位：AIポイ活タスク</span>
+        <span class="reward-pill">10万円/月 目安</span>
+      </div>
+    </div>
+
+    <!-- 価格＆CTA -->
+    <div class="price-badge-box">
+      <div class="price-label">お年玉企画スターターガイド（追加課金なし）</div>
+      <div class="price-main">990<small>円（税込・買い切り）</small></div>
+    </div>
+
+    <a href="#offer" class="btn-action">
+      990円でお年玉タスクを始める！
+      <span class="btn-subtext">参加者さま限定LINEへすぐにご案内します</span>
+    </a>
+  </section>
+
+  <!-- 2. 共感・導入エリア -->
+  <section class="section">
+    <div class="section-title-box">
+      <span class="section-sub-tag">CHECK</span><br>
+      <h2 class="section-title">毎日頑張るあなたへ、<br>こんな気持ちありませんか？</h2>
+    </div>
+
+    <div class="comic-card">
+      <ul class="trouble-list">
+        <li>年末年始は出費ばかりで、自分の欲しいものはいつも後回し…</li>
+        <li>子どもにはお年玉をあげる側だけど、本当は自分にも欲しい！</li>
+        <li>パートを増やす時間はなくても、スマホ1台でお小遣いを作りたい</li>
+        <li>家族に気兼ねなく使える「自分だけの秘密のお年玉」が欲しい！</li>
+      </ul>
+      <div class="solution-banner">
+        その願い、用意された「宿題タスク」をこなすだけで叶います！
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. お年玉案件ランキング（画像：img-ranking.png） -->
+  <section class="section section-yellow-bg" id="ranking">
+    <div class="section-title-box">
+      <span class="section-sub-tag">RANKING</span><br>
+      <h2 class="section-title">コスパ・タイパ抜群！<br>お年玉案件ランキング</h2>
+    </div>
+
+    <div class="slide-img-wrap">
+      <img src="img-ranking.png" alt="お年玉案件ランキング みんなが選んだ！コスパ/タイパが良い宿題BEST3">
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-header">
+        <span class="rank-badge">👑 1位：AIポイ活</span>
+        <span class="rank-amount">10万円/月 目安</span>
+      </div>
+      <p class="rank-desc">
+        最新のAIツールを賢く活用して効率よくポイントを積み上げる一番人気の宿題タスク！スマホ操作が苦手な方でも手順通りに真似するだけでOKです。
+      </p>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-header">
+        <span class="rank-badge rank-2">🥈 2位：限定モニター案件</span>
+        <span class="rank-amount">4.5万円/月 目安</span>
+      </div>
+      <p class="rank-desc">
+        一般には出回りにくいお得なモニター案件をピックアップ。普段の生活に取り入れながら、しっかり謝礼を受け取れるタイパ抜群のタスクです。
+      </p>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-header">
+        <span class="rank-badge rank-3">🥉 3位：ASP案件</span>
+        <span class="rank-amount">3万円/月 目安</span>
+      </div>
+      <p class="rank-desc">
+        即効性が高く、初心者さんがまず最初の1万円〜3万円をクリアするのにぴったりの王道タスク。承認されやすい優良案件だけを厳選しています。
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. 実績・報酬画面（画像：img-results.png） -->
+  <section class="section" id="results">
+    <div class="section-title-box">
+      <span class="section-sub-tag">RESULTS</span><br>
+      <h2 class="section-title">宿題タスクがいっぱいあるから<br>初心者でも安心！</h2>
+    </div>
+
+    <div class="slide-img-wrap">
+      <img src="img-results.png" alt="宿題タスクをこなして報酬GET いっぱいあるから安心！">
+    </div>
+
+    <div class="comic-card">
+      <p style="font-size: 13.5px; font-weight: 700; margin-bottom: 10px;">
+        30分程度で確定反映されるアプリ案件（18,897円分など）から、まとまった謝礼が受け取れる案件まで、取り組めるタスクが豊富に揃っています。
+      </p>
+      <div class="solution-banner" style="margin-top: 0;">
+        「やる案件がなくて稼げない…」という心配は一切ありません♪
+      </div>
+    </div>
+
+    <!-- お年玉シミュレーション体験ギミック -->
+    <div class="demo-box">
+      <div style="font-size: 14px; font-weight: 800; margin-bottom: 4px;">🧧【プチ体験】宿題タスクをクリアしよう！</div>
+      <p style="font-size: 12px;">ボタンを押すと、画面上の「お年玉GET目安」が増えていきます</p>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="otoshidama-bar"></div>
+      </div>
+      <button type="button" class="demo-btn" onclick="addOtoshidama()">タスクを1つこなしてみる！</button>
+    </div>
+  </section>
+
+  <!-- 5. 振込スピード（画像：img-speed.png） -->
+  <section class="section section-yellow-bg">
+    <div class="section-title-box">
+      <span class="section-sub-tag">SPEED</span><br>
+      <h2 class="section-title">安心の報酬受取スピード！<br>最短で即日にお年玉を振込</h2>
+    </div>
+
+    <div class="slide-img-wrap">
+      <img src="img-speed.png" alt="最短で即日にお年玉を振込 安心の報酬受取スピード！宿題タスクをこなして報告後、24時間以内に振込完了の脅威のスピード！">
+    </div>
+
+    <div class="comic-card">
+      <p style="font-size: 13.5px; font-weight: 700;">
+        宿題タスクをこなしてご報告いただいた後、<strong>24時間以内にお振込み手続きを完了</strong>します。「せっかく頑張ったのに、いつ振り込まれるか分からない…」という不安なく、すぐにお年玉を実感していただけます！
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. 参加手順のご案内（画像：img-flow.png） -->
+  <section class="section" id="flow">
+    <div class="section-title-box">
+      <span class="section-sub-tag">FLOW</span><br>
+      <h2 class="section-title">参加手順はとてもカンタン！<br>4ステップでお年玉GET</h2>
+    </div>
+
+    <div class="slide-img-wrap">
+      <img src="img-flow.png" alt="参加手順のご案内 購入完了メールを確認 案内リンクがあるので登録 宿題タスクをこなす お年玉が振り込まれる！">
+    </div>
+
+    <div class="comic-card">
+      <div class="flow-step">
+        <span class="flow-num">1</span>
+        <span>購入完了メールを確認</span>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num">2</span>
+        <span>案内リンクがあるので参加者限定LINEへ登録</span>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num">3</span>
+        <span>案内される「宿題タスク」をこなす</span>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num">4</span>
+        <span>自分だけのお年玉が振り込まれる！</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. よくある質問 -->
+  <section class="section" id="faq">
+    <div class="section-title-box">
+      <span class="section-sub-tag">Q&A</span><br>
+      <h2 class="section-title">よくある質問</h2>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>Q. 本当に990円以外にお金はかかりませんか？</span>
+        <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        はい、今回の参加費は990円（税込）の買い切りですので、後から勝手に月額料金が引き落とされることはありません。安心してご参加ください。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>Q. パソコンがなく、スマホだけでも大丈夫ですか？</span>
+        <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        はい、すべてスマートフォン1台で完結する内容になっています。家事や育児の合間など、スキマ時間に無理なく進めていただけます。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>Q. 家族にバレずに秘密のお年玉にできますか？</span>
+        <span>＋</span>
+      </button>
+      <div class="faq-answer">
+        はい、ご自身名義のスマホとご自身専用の口座・電子マネーで受け取れるため、家計とは完全に分けて「自分だけの秘密のお年玉」にできます。
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. クロージング・最終オファー＆THANK YOU画像（img-thanks.png） -->
+  <section class="section" id="offer">
+    <div class="comic-card" style="text-align: center; margin-bottom: 18px;">
+      <h2 style="font-size: 19px; font-weight: 800; margin-bottom: 10px; line-height: 1.45;">
+        2026▶2027 お年玉企画<br>自分だけの秘密のお年玉をGETしよう！
+      </h2>
+      <p style="font-size: 13px; margin-bottom: 14px;">
+        ランチ1回分（990円）の参加費で、いつものスマホ時間が「自分だけのお小遣い時間」に変わります。まずは最初の1万円〜10万円を目指してスタートしてみてください♪
+      </p>
+
+      <div class="price-badge-box" style="margin-top: 0;">
+        <div class="price-label">お年玉企画参加権＋限定LINEサポート</div>
+        <div class="price-main">990<small>円（税込・買い切り）</small></div>
+      </div>
+
+      <!-- ※下記のhrefを実際の決済ページURL（Stripe / ペライチ / UTAGE等）に書き換えてください -->
+      <a href="https://example.com/checkout-990" class="btn-action">
+        990円で企画に参加する！
+        <span class="btn-subtext">決済後、すぐに参加案内メールが届きます</span>
+      </a>
+    </div>
+
+    <div class="slide-img-wrap" style="margin-bottom: 0;">
+      <img src="img-thanks.png" alt="THANK YOU! よいお年をー!! 参加者さま限定LINEでお待ちしています！">
+    </div>
+  </section>
+
+  <footer class="footer-copy">
+    <p>特定商取引法に基づく表記 ｜ プライバシーポリシー</p>
+    <p style="margin-top: 6px;">&copy; 2026-2027 秘密のお年玉企画 All Rights Reserved.</p>
+  </footer>
+
+  <!-- 下部固定アプリ風ナビゲーション -->
+  <nav class="bottom-nav">
+    <a href="#home" class="nav-item">
+      <span class="nav-icon">🏠</span>
+      <span>トップ</span>
+    </a>
+    <a href="#ranking" class="nav-item">
+      <span class="nav-icon">👑</span>
+      <span>案件ベスト3</span>
+    </a>
+    <a href="#flow" class="nav-item">
+      <span class="nav-icon">🧧</span>
+      <span>参加手順</span>
+    </a>
+    <a href="#offer" class="nav-item nav-cta">
+      <span class="nav-icon">▶</span>
+      <span>990円で参加</span>
+    </a>
+  </nav>
+</div>
+
+<script>
+  // Q&Aアコーディオン開閉
+  function toggleFaq(button) {
+    const item = button.parentElement;
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(el => {
+      el.classList.remove('active');
+      el.querySelector('span:last-child').textContent = '＋';
+    });
+    if (!isActive) {
+      item.classList.add('active');
+      button.querySelector('span:last-child').textContent = '－';
+    }
+  }
+
+  // お年玉シミュレーション体験ギミック（最大10万円まで）
+  let currentAmount = 0;
+  const targetAmount = 100000;
+  const steps = [10000, 20000, 30000, 40000];
+  let stepIndex = 0;
+
+  function addOtoshidama() {
+    if (stepIndex < steps.length) {
+      currentAmount += steps[stepIndex];
+      stepIndex++;
+      document.getElementById('otoshidama-amount').textContent = currentAmount.toLocaleString();
+      const percent = Math.min((currentAmount / targetAmount) * 100, 100);
+      document.getElementById('otoshidama-bar').style.width = percent + '%';
+      
+      if (currentAmount >= targetAmount) {
+        alert('おめでとうございます！お年玉 ' + currentAmount.toLocaleString() + ' 円GET達成です！');
+      }
+    } else {
+      alert('すでに100,000円GET達成しています！参加者さま限定LINEでお待ちしています♪');
+    }
+  }
+</script>
+
+</body>
+</html>
